@@ -1,15 +1,20 @@
 import streamlit as st
-from translator import translate_long_text
+from translator import translate_long_text, get_languages
 
 st.title("Language Translator")
 
-user_text = st.text_area("Enter text to translate: ")
+languages = get_languages()
+
+source = st.selectbox("From:", languages, index=languages.index("english"))
+target = st.selectbox("To:", languages, index=languages.index("french"))
+
+user_text = st.text_area("Enter text to translate:")
 
 if st.button("Translate"):
   try:
-    result = translate_long_text(user_text, "english", "french")
-    st.write(result)
+    result = translate_long_text(user_text, source, target)
+    st.success(result)
   except ValueError as error:
     st.warning(str(error))
   except Exception:
-    st.error("Somthing went wrong. Check your internent connection and try again.")
+    st.error("Something went wrong. Check your internet connection and try again.")
