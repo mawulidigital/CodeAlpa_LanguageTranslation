@@ -13,7 +13,8 @@ user_text = st.text_area("Enter text to translate:")
 if st.button("Translate"):
   try:
     result = translate_long_text(user_text, source, target)
-    st.success(result)
+    st.success("Translation complete:")
+    st.code(result, language=None, wrap_lines=True)
   except ValueError as error:
     st.warning(str(error))
   except Exception:
