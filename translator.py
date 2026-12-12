@@ -1,5 +1,8 @@
+import io
 import re
 from deep_translator import MyMemoryTranslator
+from gtts import gTTS
+from gtts.lang import tts_langs
 
 
 def split_long_sentence(sentence, max_length):
@@ -54,9 +57,30 @@ def translate_long_text(text, source, target):
 
 
 def get_languages():
-    translator = MyMemoryTranslator(source="english", target="french")
-    languages = translator.get_supported_languages(as_dict=True)
-    return sorted(languages.keys())
+  translator = MyMemoryTranslator(source="english", target="french")
+  languages = translator.get_supported_languages(as_dict=True)
+  return sorted(languages.keys())
+
+def get_tts_code(language_name):
+  translator = MyMemoryTranslator(source="english", target="french")
+  languages = translator.get_supported_languages(as_dict=True)
+
+  full_code = languages.get(language_name)
+  if full_code is None:
+   return None
+
+  short_code = full_code.split("-")[0]
+  speakable = tts_langs()
+
+  if short_code in speakable:
+    return short_code
+  return None
+
+
+def text_to_speech(text, lang_code):
+    buffer = io.BytesIO()
+    gTTS(text, lang=lang_code).write_to_fp(buffer)
+    return buffer.getvalue()
 
 # This part only runs when you type: python translator.py
 if __name__ == "__main__":
